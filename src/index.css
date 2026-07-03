@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base resets & custom variables */
+:root {
+  --bg-color: #030712; /* Rich Dark Gray-Black */
+  --text-color: #f3f4f6;
+  --card-bg: rgba(17, 24, 39, 0.7);
+  --border-color: rgba(139, 92, 246, 0.2); /* Soft violet glow */
+  --accent-color: #8b5cf6; /* Violet */
+  --accent-glow: rgba(139, 92, 246, 0.4);
+}
+
+.light-theme {
+  --bg-color: #f9fafb;
+  --text-color: #111827;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(99, 102, 241, 0.15); /* Soft indigo */
+  --accent-color: #4f46e5; /* Indigo */
+  --accent-glow: rgba(99, 102, 241, 0.2);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+}
+
+.glass-panel:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 10px 30px -10px var(--accent-glow);
+}
+
+/* Subtle futuristic glowing effects */
+.glow-accent {
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.glow-box {
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 3px;
+}
+
+/* Loading animations */
+@keyframes cyber-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+}
+
+.cyber-pulse-animation {
+  animation: cyber-pulse 2s infinite ease-in-out;
+}

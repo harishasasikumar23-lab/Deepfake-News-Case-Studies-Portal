@@ -1,0 +1,6 @@
+{
+  "name": "Deepfake Threat & Incident Intelligence Portal",
+  "description": "A cybersecurity-inspired portal tracking real-world deepfake incidents, educating users, and providing analytical insights into AI-driven manipulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
